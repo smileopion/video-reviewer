@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "dimensions": ["narrative", "directing", "visual", "editing", "craft", "fit"],
+  "dimension_labels": {
+    "narrative": "叙事结构",
+    "directing": "导演与表演",
+    "visual": "视听语言",
+    "editing": "剪辑节奏",
+    "craft": "画质技术",
+    "fit": "平台契合"
+  },
+  "tiers": [
+    {"id": "S", "label": "高潜流量档", "min": 85},
+    {"id": "A", "label": "稳定可推档", "min": 70},
+    {"id": "B", "label": "观察待优化档", "min": 55},
+    {"id": "C", "label": "低量风险档", "min": 0}
+  ],
+  "decision": {
+    "pass_min": 70,
+    "revise_min": 55,
+    "reject_below": 55,
+    "note": "硬伤（合规拦截、主体缺失、严重跑题、画面违法违规）优先于流量档位；低于 revise_min 直接打回。"
+  },
+  "platforms": {
+    "douyin": {
+      "label": "抖音",
+      "weights": {"narrative": 0.22, "directing": 0.14, "visual": 0.14, "editing": 0.18, "craft": 0.12, "fit": 0.20},
+      "expected_seconds": [7, 30],
+      "expected_aspects": ["9:16", "3:4"],
+      "audience_keywords": []
+    },
+    "shipinhao": {
+      "label": "视频号",
+      "weights": {"narrative": 0.16, "directing": 0.18, "visual": 0.14, "editing": 0.14, "craft": 0.14, "fit": 0.24},
+      "expected_seconds": [30, 180],
+      "expected_aspects": ["3:4", "1:1"],
+      "audience_keywords": ["生活", "家庭", "经验", "观点", "故事", "分享"]
+    },
+    "xiaohongshu": {
+      "label": "小红书",
+      "weights": {"narrative": 0.18, "directing": 0.16, "visual": 0.16, "editing": 0.14, "craft": 0.14, "fit": 0.22},
+      "expected_seconds": [15, 120],
+      "expected_aspects": ["3:4"],
+      "audience_keywords": ["分享", "推荐", "好物", "体验", "攻略", "避坑", "清单"]
+    },
+    "bilibili": {
+      "label": "B站",
+      "weights": {"narrative": 0.18, "directing": 0.16, "visual": 0.18, "editing": 0.16, "craft": 0.14, "fit": 0.18},
+      "expected_seconds": [180, 900],
+      "expected_aspects": ["16:9"],
+      "audience_keywords": ["知识", "科普", "解析", "测评", "细节", "教程", "盘点"]
+    },
+    "dongchedi": {
+      "label": "懂车帝",
+      "weights": {"narrative": 0.16, "directing": 0.16, "visual": 0.16, "editing": 0.14, "craft": 0.14, "fit": 0.24},
+      "expected_seconds": [30, 300],
+      "expected_aspects": ["3:4", "16:9"],
+      "audience_keywords": ["车", "车型", "保养", "故障", "油耗", "续航", "底盘", "发动机", "变速箱", "轮胎", "试驾", "车主", "维修", "电车", "燃油", "SUV", "轿车", "配置", "空间", "动力"]
+    },
+    "generic": {
+      "label": "通用/垂类平台",
+      "weights": {"narrative": 0.17, "directing": 0.16, "visual": 0.17, "editing": 0.17, "craft": 0.16, "fit": 0.17},
+      "expected_seconds": [15, 300],
+      "expected_aspects": ["3:4"],
+      "audience_keywords": []
+    }
+  }
+}
